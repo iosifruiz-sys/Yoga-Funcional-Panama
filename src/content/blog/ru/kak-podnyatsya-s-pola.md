@@ -18,7 +18,7 @@ cover:
   image: ../../../../public/images/kak-podnyatsya-s-pola.png
   alt: Чёрно-белая иллюстрация человека, сидящего на полу на коврике, с заголовком
     «Подъём с пола».
-draft: true
+draft: false
 translationSlug: como-levantarse-del-suelo
 faq:
   - question: Как самостоятельно подняться с пола?
