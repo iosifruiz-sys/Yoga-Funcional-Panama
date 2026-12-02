@@ -1,9 +1,11 @@
 ---
-title: "Satya, ahimsa y un poco de Photoshop. Así se vende el yoga hoy."
+title: Satya, ahimsa y un poco de Photoshop. Así se vende el yoga hoy.
 seoTitle: "Yoga y pseudociencia: promesas de salud y publicidad engañosa"
-description: "¿Qué hay detrás de las promesas de salud del yoga? La pseudociencia en su publicidad, las afirmaciones de Iyengar y la ética de satya y ahimsa."
-ogTitle: "Satya, ahimsa y un poco de Photoshop"
-ogDescription: "Promesas médicas, ciencia mal interpretada y maestros convertidos en autoridad absoluta. Una mirada crítica a la publicidad del yoga."
+description: ¿Qué hay detrás de las promesas de salud del yoga? La pseudociencia
+  en su publicidad, las afirmaciones de Iyengar y la ética de satya y ahimsa.
+ogTitle: Satya, ahimsa y un poco de Photoshop
+ogDescription: Promesas médicas, ciencia mal interpretada y maestros convertidos
+  en autoridad absoluta. Una mirada crítica a la publicidad del yoga.
 publishDate: 2026-12-02T21:00:00.000Z
 author: Iosif Ruiz
 category: Yoga Funcional
@@ -13,19 +15,33 @@ tags:
   - philosophy
 cover:
   image: ../../../public/images/yoga-pseudociencia-publicidad-enganosa.webp
-  alt: "Portada satírica sobre la publicidad del yoga: una antigua carreta de remedios, la palabra «ENGAÑAR» y los términos ciencia, mitos, publicidad y manipulación."
+  alt: "Portada satírica sobre la publicidad del yoga: una antigua carreta de
+    remedios, la palabra «ENGAÑAR» y los términos ciencia, mitos, publicidad y
+    manipulación."
 socialImage: ../../../public/images/yoga-pseudociencia-publicidad-enganosa.webp
-draft: true
+draft: false
 translationSlug: mify-o-polze-yogi-i-psevdonauka
 faq:
   - question: ¿Qué beneficios del yoga están respaldados por la ciencia?
-    answer: "El yoga puede contribuir a mejorar la flexibilidad, el equilibrio, la fuerza y algunos aspectos del bienestar físico y mental. Los resultados dependen del tipo de ejercicio, la intensidad, la frecuencia y las características de cada persona. Muchos de estos beneficios también se obtienen con otras formas de actividad física."
+    answer: El yoga puede contribuir a mejorar la flexibilidad, el equilibrio, la
+      fuerza y algunos aspectos del bienestar físico y mental. Los resultados
+      dependen del tipo de ejercicio, la intensidad, la frecuencia y las
+      características de cada persona. Muchos de estos beneficios también se
+      obtienen con otras formas de actividad física.
   - question: ¿Puede el yoga curar la osteoporosis o eliminar las placas de las arterias?
-    answer: "No hay evidencia suficiente para afirmar que el yoga cure la osteoporosis o elimine las placas de aterosclerosis. Puede formar parte de un programa de actividad física, pero no sustituye el diagnóstico ni los tratamientos médicos."
+    answer: No hay evidencia suficiente para afirmar que el yoga cure la
+      osteoporosis o elimine las placas de aterosclerosis. Puede formar parte de
+      un programa de actividad física, pero no sustituye el diagnóstico ni los
+      tratamientos médicos.
   - question: ¿Es el yoga más seguro que otros tipos de ejercicio?
-    answer: "No se ha demostrado que el yoga sea universalmente más seguro que otras formas de ejercicio. El riesgo depende de las posturas, la carga, la condición física de cada persona y la calidad de la enseñanza."
+    answer: No se ha demostrado que el yoga sea universalmente más seguro que otras
+      formas de ejercicio. El riesgo depende de las posturas, la carga, la
+      condición física de cada persona y la calidad de la enseñanza.
   - question: ¿Qué tienen que ver satya y ahimsa con la publicidad del yoga?
-    answer: "Satya es el principio de veracidad y ahimsa, el de no causar daño. Ambos plantean un problema ético cuando se utilizan afirmaciones médicas exageradas o engañosas para atraer alumnos, incluso si quien las difunde cree sinceramente en ellas."
+    answer: Satya es el principio de veracidad y ahimsa, el de no causar daño. Ambos
+      plantean un problema ético cuando se utilizan afirmaciones médicas
+      exageradas o engañosas para atraer alumnos, incluso si quien las difunde
+      cree sinceramente en ellas.
 ---
 
 —Ashvatthaman ha muerto.
