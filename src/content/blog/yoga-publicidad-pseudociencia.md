@@ -11,6 +11,10 @@ tags:
   - yoga
   - science
   - philosophy
+cover:
+  image: ../../../public/images/yoga-pseudociencia-publicidad-enganosa.webp
+  alt: "Portada satírica sobre la publicidad del yoga: una antigua carreta de remedios, la palabra «ENGAÑAR» y los términos ciencia, mitos, publicidad y manipulación."
+socialImage: ../../../public/images/yoga-pseudociencia-publicidad-enganosa.webp
 draft: true
 translationSlug: mify-o-polze-yogi-i-psevdonauka
 faq:
