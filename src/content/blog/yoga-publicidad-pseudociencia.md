@@ -74,15 +74,7 @@ Estas imágenes aparecen constantemente en redes sociales. Vienen acompañadas d
 
 Hace poco me volvió a aparecer un carrusel de este tipo. Y lo que me llamó la atención no fueron tanto las promesas, sino la forma de presentar la información.
 
-![Anuncio original de yoga: comparación de dos huesos con un mensaje sobre la densidad ósea.](/images/yoga-publicidad-huesos.jpg)
-
-![Anuncio de yoga: dos cortes del abdomen con distinta cantidad de grasa visceral.](/images/yoga-publicidad-grasa-visceral.jpg)
-
-![Anuncio de yoga: comparación de una arteria con placas ateroscleróticas y otra sin placas.](/images/yoga-publicidad-arterias.jpg)
-
-![Anuncio de yoga: dos cortes del músculo con distinta proporción de tejido adiposo.](/images/yoga-publicidad-musculos.jpg)
-
-![Anuncio de yoga: comparación de ilustraciones del cerebro bajo estrés crónico y con yoga regular.](/images/yoga-publicidad-cerebro.jpg)
+![Captura del carrusel original de publicidad del yoga, con imágenes de huesos, grasa visceral, arterias, músculos y cerebro.](/images/yoga-publicidad-carrusel-original.jpg)
 
 Porque buena parte de esa publicidad se apoya en hechos reales de la fisiología. El problema empieza donde terminan los estudios y arranca la imaginación del que armó el anuncio.
 
