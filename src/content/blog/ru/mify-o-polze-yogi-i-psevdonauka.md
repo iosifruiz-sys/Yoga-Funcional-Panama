@@ -18,6 +18,7 @@ cover:
   alt: "Сатирическая обложка о рекламе йоги: старинная повозка с лекарственными средствами, надпись «ОБМАНУТЬ» и слова «наука», «мифы», «реклама», «манипуляция»."
 socialImage: ../../../../public/images/yoga-psevdonauka-reklama-obman.webp
 draft: false
+translationSlug: yoga-publicidad-pseudociencia
 faq:
   - question: Как понять, что реклама йоги преувеличивает научные данные?
     answer: Проверять, подтверждает ли исследование именно обещанный эффект.
