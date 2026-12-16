@@ -12,6 +12,16 @@ const { locale, place } = Astro.props;
 const t = locations[locale][place];
 const heading = place === 'online' ? (locale === 'es' ? 'Clases online' : 'Занятия онлайн') : t.title;
 const bookingUrl = classBookingUrl(locale, place);
+const serviceBookingUrl = (kind: string): string => {
+  if (place !== 'online' || (kind !== 'individual' && kind !== 'personal')) return bookingUrl;
+  const messages = {
+    es: { individual: '¡Hola! Quiero reservar una clase individual online.', personal: '¡Hola! Quiero reservar un entrenamiento personal online.' },
+    ru: { individual: 'Привет! Хочу записаться на индивидуальное занятие онлайн.', personal: 'Привет! Хочу записаться на персональную тренировку онлайн.' },
+  };
+  const url = new URL(bookingUrl);
+  url.searchParams.set('text', messages[locale][kind]);
+  return url.href;
+};
 interface StudioInformation { name: string; location: string; mapsUrl?: string; mapsLabel: string; scheduleTitle: string; costNotice: string; contactLabel: string }
 const studio: StudioInformation | undefined = 'studio' in t ? t.studio : undefined;
 const scheduleCopy = locale === 'es' ? scheduleEs : scheduleRu;
@@ -23,7 +33,7 @@ interface EditorialSection { title: string; body: string }
 interface Service { title: string; body: string; details: string; price?: string; benefitsTitle: string; benefits: string[]; closing: string; sections?: EditorialSection[]; href: string; label: string }
 const services = Object.entries(t.services).map(([kind, service]): Service => ({
   ...service,
-  href: kind === 'group' && studio ? '#studio-schedule' : bookingUrl,
+  href: kind === 'group' && studio ? '#studio-schedule' : serviceBookingUrl(kind),
   label: kind === 'group' && studio ? t.schedule : studio?.contactLabel ?? t.book,
 }));
 const otherPlaces = (['estudio', 'domicilio', 'online'] as ClassPlace[]).filter(value => value !== place);
