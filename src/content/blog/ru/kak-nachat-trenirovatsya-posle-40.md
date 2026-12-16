@@ -19,6 +19,7 @@ cover:
   alt: Обложка статьи «Как начать тренироваться после 40» с боксёрской перчаткой и
     крупной бело-оранжевой типографикой.
   image: ../../../../public/images/kak-nachat-trenirovatsya-posle-40.webp
+translationSlug: como-empezar-a-entrenar-despues-de-los-40
 draft: false
 faq:
   - question: Нужно ли проходить медицинское обследование перед началом тренировок
