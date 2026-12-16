@@ -15,7 +15,7 @@ const links = [
   ...(hasResources ? [[resources.label, localizedPath(locale, resources.path!)]] : []),
 ];
 const fallbackAlternate = localizedPath(locale === 'es' ? 'ru' : 'es');
-const bookingUrl = 'https://wa.me/50762331434?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20las%20clases%20de%20Yoga%20Funcional.';
+const bookingUrl = `https://wa.me/50762331434?text=${encodeURIComponent(locale === 'es' ? '¡Hola! Quiero saber más sobre las clases.' : 'Привет! Хочу узнать подробнее о занятиях.')}`;
 ---
 <header class="site-header">
   <button class="menu-toggle" type="button" aria-label={t.openMenu} data-open-label={t.openMenu} data-close-label={t.closeMenu} aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span><span></span></button>
