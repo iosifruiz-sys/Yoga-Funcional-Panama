@@ -38,6 +38,7 @@ const base = import.meta.env.BASE_URL;
   {locale === 'es' && (
     <div class="hero-mobile-offer">
       <h2>{heroEs.offerTitle}</h2>
+      <p>{heroEs.offerDescription}</p>
       <p>{heroEs.offerClosing}</p>
     </div>
   )}
@@ -45,6 +46,7 @@ const base = import.meta.env.BASE_URL;
   {locale === 'ru' && (
     <div class="hero-mobile-offer">
       <h2>{heroRu.mobileOfferTitle}</h2>
+      <p>{heroRu.offerDescription}</p>
       <p>{heroRu.mobileOfferClosing}</p>
     </div>
   )}
@@ -74,6 +76,7 @@ const base = import.meta.env.BASE_URL;
 <style>
   .hero-meta a { text-decoration: none; }
   .hero-offer { display: none; }
+  .hero-offer h2 + p, .hero-mobile-offer h2 + p { white-space: pre-line; text-wrap: balance; }
   .hero-mobile-offer { display: none; }
   @media (max-width: 37.5rem) {
     .hero-quote-es { display: none; }
@@ -85,6 +88,14 @@ const base = import.meta.env.BASE_URL;
     .hero-mobile-offer p { margin: .35rem 0 0; font: 400 3.5vw/1.2 var(--font-body); }
     :global(html[lang='ru']) .hero-mobile-offer h2 { font-size: 5.5vw; }
     :global(html[lang='ru']) .hero-mobile-offer p { font-size: 2.8vw; }
+    :global(html[lang='ru']) .hero-mobile-offer h2 + p { font-size: max(.75rem, 3.5vw); }
+  }
+  @media (37.5rem < width < 62rem) {
+    .hero-mobile-offer { display: block; grid-column: 1; grid-row: 5; padding: 0 var(--gutter) 1.25rem; }
+    .hero-mobile-offer h2, .hero-mobile-offer p:last-child { display: none; }
+    .hero-mobile-offer p { margin: 0; }
+    .hero-meta { grid-row: 6; }
+    .reserve { grid-row: 7; }
   }
   @media (min-width: 62rem) {
     .hero-quote-es { display: none; }
