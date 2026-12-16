@@ -1,18 +1,18 @@
 {
-  "offerDescription": "Entrenamiento profesional y relajación. Control de los movimientos, de la intensidad y, claro, de tu pereza. ",
-  "alt": "Persona practicando yoga funcional sobre una esterilla rosa",
   "kicker": "ENTRENAMIENTO / ATENCIÓN / RECUPERACIÓN",
-  "location": "PTY",
-  "strong": "Usamos el yoga para entrenar a la persona.",
   "title": {
-    "yoga": "Yoga",
+    "yoga": "Entrenamiento",
     "funcional": "Funcional",
     "panama": "Panamá"
   },
-  "offerClosing": "SIN TRÁFICO, SIN ESTRÉS Y SIN MULTITUDES.",
-  "soon": "CLASES EN CIUDAD DE PANAMÁ",
-  "coordinates": "08°58'N",
-  "reserve": "Reservar",
+  "alt": "Persona practicando yoga funcional sobre una esterilla rosa",
+  "quote": "No entrenamos a la persona para hacer yoga.",
+  "strong": "Usamos el yoga para entrenar a la persona.",
   "offerTitle": "20 AÑOS DE EXPERIENCIA, EN TU CASA.",
-  "quote": "No entrenamos a la persona para hacer yoga."
+  "offerDescription": "Entrenamiento profesional y relajación. Control de los movimientos, de la intensidad y, claro, de tu pereza. ",
+  "offerClosing": "SIN TRÁFICO, SIN ESTRÉS Y SIN MULTITUDES.",
+  "reserve": "Reservar",
+  "location": "PTY",
+  "coordinates": "08°58'N",
+  "soon": "CLASES EN CIUDAD DE PANAMÁ"
 }
