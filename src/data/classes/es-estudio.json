@@ -50,8 +50,8 @@
   "studio": {
     "name": "Antakarana",
     "location": "Plaza Albrook Gardens, Panamá",
-    "mapsUrl": "",
-    "mapsLabel": "Ver en Google Maps",
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=Antahkarana%2C%20Plaza%20Albrook%20Gardens%2C%20Panam%C3%A1&destination_place_id=ChIJxV_MEY6nrI8Rqzzxi1qu1nc",
+    "mapsLabel": "Cómo llegar",
     "scheduleTitle": "Clases de Iosif en Antakarana",
     "costNotice": "El costo de las clases en Antakarana lo determina la administración del estudio y puede cambiar. Consulta directamente con el estudio el costo actual y las condiciones de asistencia.",
     "contactLabel": "CONSULTAR CON EL ESTUDIO"

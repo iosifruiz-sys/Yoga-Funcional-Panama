@@ -50,8 +50,8 @@
   "studio": {
     "name": "Antakarana",
     "location": "Plaza Albrook Gardens, Panamá",
-    "mapsUrl": "",
-    "mapsLabel": "Открыть в Google Maps",
+    "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=Antahkarana%2C%20Plaza%20Albrook%20Gardens%2C%20Panam%C3%A1&destination_place_id=ChIJxV_MEY6nrI8Rqzzxi1qu1nc",
+    "mapsLabel": "Построить маршрут",
     "scheduleTitle": "Занятия Иосифа в Antakarana",
     "costNotice": "Стоимость занятий в Antakarana определяется администрацией студии и может меняться. Актуальную стоимость и условия посещения уточняйте непосредственно у студии.",
     "contactLabel": "УТОЧНИТЬ У СТУДИИ"
