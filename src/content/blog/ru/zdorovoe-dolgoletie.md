@@ -7,7 +7,7 @@ ogDescription: "Мы научились добавлять годы к жизн�
 publishDate: "2026-12-18T13:00:00-05:00"
 author: "Иосиф Руис"
 category: "Функциональная йога"
-draft: true
+draft: false
 translationSlug: "envejecimiento-saludable"
 cover:
   image: ../../../../public/images/zdorovoe-dolgoletie.webp
