@@ -116,6 +116,7 @@ html[lang='es'] .blog-article-header h1 { line-height: 1.04; }
   .blog-list h2 { overflow-wrap: normal; }
   html[lang='ru'] .blog-list h2 { font-size: 1.75rem; word-break: normal; overflow-wrap: normal; }
   .blog-article-header h1 { max-width: 100%; font-size: clamp(1.875rem, 5.5vw, 2.375rem); line-height: 1.12; }
+  html[lang='es'] .blog-article-header h1 { line-height: 1.12; }
   .blog-body h2 { overflow-wrap: normal; }
   .blog-adjacent-links { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .blog-adjacent-link--previous,
