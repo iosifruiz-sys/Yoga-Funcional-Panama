@@ -43,10 +43,10 @@
 .blog-empty { padding-block: 3rem; }
 
 .blog-article-header { padding-bottom: clamp(1.5rem, 2.5vw, 2.5rem); border-bottom: var(--border); }
-.blog-article-toolbar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem clamp(1.5rem, 4vw, 4rem); margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem); }
-.blog-article-header h1 { max-width: 13ch; margin: 0; font: 900 clamp(3.7rem, 8.8vw, 9rem)/.84 var(--font-display); letter-spacing: -.045em; }
+.blog-article-toolbar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem clamp(1.5rem, 4vw, 4rem); margin-bottom: clamp(1rem, 1.7vw, 1.5rem); }
+.blog-article-header h1 { max-width: 30ch; margin: 0; font: 900 clamp(2.625rem, 4.6vw, 4.75rem)/1.04 var(--font-display); letter-spacing: -.035em; overflow-wrap: break-word; }
 html[lang='es'] .blog-article-header h1 { line-height: 1.04; }
-.blog-article-description { max-width: 52rem; margin: clamp(1.25rem, 2vw, 1.75rem) 0 0 auto; font-size: clamp(1.15rem, 1.65vw, 1.5rem); line-height: 1.4; }
+.blog-article-description { max-width: 52rem; margin: clamp(.875rem, 1.3vw, 1.25rem) 0 0 auto; font-size: clamp(1.15rem, 1.65vw, 1.5rem); line-height: 1.4; }
 .blog-article-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem clamp(2rem, 5vw, 5rem); font: clamp(1.15rem, 1.5vw, 1.4rem) var(--font-utility); letter-spacing: .06em; text-transform: uppercase; }
 .blog-article-meta p { margin: 0; }
 .blog-article-toolbar .blog-post-tags { justify-content: flex-end; margin-top: 0; }
@@ -115,8 +115,7 @@ html[lang='es'] .blog-article-header h1 { line-height: 1.04; }
   .blog-taxonomy { max-width: 24rem; line-height: 1.25; }
   .blog-list h2 { overflow-wrap: normal; }
   html[lang='ru'] .blog-list h2 { font-size: 1.75rem; word-break: normal; overflow-wrap: normal; }
-  .blog-article-header h1 { max-width: 10ch; overflow-wrap: normal; }
-  html[lang='ru'] .blog-article-header h1 { font-size: 2.125rem; }
+  .blog-article-header h1 { max-width: 100%; font-size: clamp(1.875rem, 5.5vw, 2.375rem); line-height: 1.12; }
   .blog-body h2 { overflow-wrap: normal; }
   .blog-adjacent-links { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .blog-adjacent-link--previous,
