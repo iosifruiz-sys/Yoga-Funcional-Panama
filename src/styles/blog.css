@@ -71,7 +71,7 @@ html[lang='es'] .blog-article-header h1 { line-height: 1.04; }
 .blog-author-link { text-decoration: none; }
 .blog-author-link:hover,
 .blog-author-link:focus-visible { color: var(--color-orange); }
-.blog-article-cover { max-width: 90rem; margin: clamp(.9rem, 1.5vw, 1.5rem) 0 clamp(3.5rem, 7vw, 7rem); }
+.blog-article-cover { max-width: 60rem; margin: clamp(.9rem, 1.5vw, 1.5rem) auto clamp(3.5rem, 7vw, 7rem); }
 .blog-article-cover img { display: block; width: 100%; height: auto; }
 .blog-body { max-width: 46rem; margin: 0 auto clamp(4rem, 7vw, 7rem); font-size: clamp(1rem, 1.25vw, 1.08rem); line-height: 1.75; overflow-wrap: break-word; }
 .blog-body h2 { margin-block: clamp(3.75rem, 7vw, 6rem) 1.25rem; font: clamp(2.3rem, 4vw, 3.5rem)/.95 var(--font-utility); text-transform: uppercase; }
@@ -120,7 +120,6 @@ html[lang='es'] .blog-article-header h1 { line-height: 1.04; }
   html[lang='ru'] .blog-list h2 { font-size: 1.75rem; word-break: normal; overflow-wrap: normal; }
   .blog-article-header h1 { max-width: 10ch; overflow-wrap: normal; }
   html[lang='ru'] .blog-article-header h1 { font-size: 2.125rem; }
-  .blog-article-cover { margin-inline: calc(var(--gutter) * -1); }
   .blog-body h2 { overflow-wrap: normal; }
   .blog-adjacent-links { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .blog-adjacent-link--previous,
