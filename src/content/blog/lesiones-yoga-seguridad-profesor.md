@@ -14,7 +14,7 @@ tags:
   - science
 cover:
   image: ../../../public/images/lesiones-yoga-seguridad-profesor.webp
-  alt: "Portada de la artículo «Lesiones en yoga», con las palabras «Lesiones y seguridad» sobre una imagen de una persona realizando una postura de yoga."
+  alt: "Portada del artículo «Lesiones en yoga», con las palabras «Lesiones y seguridad» sobre una imagen de una persona realizando una postura de yoga."
 socialImage: ../../../public/images/lesiones-yoga-seguridad-profesor.webp
 draft: false
 translationSlug: travmy-v-yoge-bezopasnost-prepodavatelya
