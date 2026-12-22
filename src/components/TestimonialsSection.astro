@@ -15,6 +15,21 @@ const entries = import.meta.glob<{ default: Review }>('../data/testimonials/revi
 const reviews = Object.entries(entries).map(([key, entry]) => ({ ...entry.default, key }))
   .filter(review => review.published)
   .sort((a, b) => a.order - b.order || a.key.localeCompare(b.key));
+const googleReviews = reviews.filter(review => review.source === 'Google Maps');
+const average = googleReviews.length
+  ? googleReviews.reduce((sum, review) => sum + review.rating, 0) / googleReviews.length
+  : 0;
+const rating = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(average);
+const labels = locale === 'es'
+  ? { count: 'reseñas de Google', rating: 'Valoración', carousel: 'Opiniones de alumnos', prev: 'Anterior', next: 'Siguiente' }
+  : { count: 'отзыва Google', rating: 'Оценка', carousel: 'Отзывы учеников', prev: 'Предыдущий', next: 'Следующий' };
+const reviewCount = new Intl.PluralRules(locale).select(googleReviews.length);
+const countLabel = locale === 'ru'
+  ? (reviewCount === 'one' ? 'отзыв Google' : reviewCount === 'few' ? 'отзыва Google' : 'отзывов Google')
+  : googleReviews.length === 1 ? 'reseña de Google' : labels.count;
+const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+const stars = (score: number) => '★'.repeat(Math.round(Math.max(0, Math.min(5, score)))) + '☆'.repeat(5 - Math.round(Math.max(0, Math.min(5, score))));
+
 ---
 <section id="testimonios" class="testimonials schedule" aria-labelledby="testimonials-title" data-schedule-url={`${localizedPath(locale, 'clases/estudio/')}#studio-schedule`}>
   <header class="schedule-intro">
@@ -24,17 +39,38 @@ const reviews = Object.entries(entries).map(([key, entry]) => ({ ...entry.defaul
   <div class="schedule-meta" aria-label={t.number}>
     <strong>{t.meta.first}</strong><span>{t.meta.second}</span><span>{t.meta.third}</span>
   </div>
-  <div class="testimonials-grid schedule-list">
-    {reviews.map(review => (
-      <figure class="testimonial schedule-slot">
-        <span class="testimonial-quote-mark" aria-hidden="true">“</span>
-        <blockquote cite={review.url}><p>{review.quote[locale]}</p></blockquote>
-        <figcaption>
-          <a class="testimonial-author" href={review.url} target="_blank" rel="noopener noreferrer">{review.author}</a>
-        </figcaption>
-      </figure>
-    ))}
-  </div>
+  <review-carousel class="review-carousel" aria-label={labels.carousel}>
+    {googleReviews.length > 0 && (
+      <a class="review-summary" href={t.url} target="_blank" rel="noopener noreferrer">
+        <span class="review-summary-rating">{rating}<span>/5</span></span>
+        <span class="review-stars" aria-label={`${labels.rating}: ${rating}/5`}>{stars(average)}</span>
+        <span class="review-summary-count">{googleReviews.length} {countLabel}</span>
+        <span class="review-source">Google</span>
+      </a>
+    )}
+    <div class="review-slider">
+      <div id="testimonial-track" class="testimonials-track" tabindex="0" role="region" aria-label={labels.carousel}>
+        {reviews.map(review => (
+          <figure class="testimonial">
+            <figcaption class="review-author-row">
+              <span class="review-initials" aria-hidden="true">{initials(review.author)}</span>
+              <div class="review-author-info">
+                <a class="testimonial-author" href={review.url} target="_blank" rel="noopener noreferrer">{review.author}</a>
+                <span class="review-source-label">{review.source}</span>
+              </div>
+            </figcaption>
+            <span class="review-stars" aria-label={`${labels.rating}: ${review.rating}/5`}>{stars(review.rating)}</span>
+            <blockquote cite={review.url}><p>{review.quote[locale]}</p></blockquote>
+            <small class="review-note">{review.note[locale]}</small>
+          </figure>
+        ))}
+      </div>
+      <div class="review-navigation" hidden>
+        <button class="review-prev" type="button" aria-controls="testimonial-track" aria-label={labels.prev}><span aria-hidden="true">←</span></button>
+        <button class="review-next" type="button" aria-controls="testimonial-track" aria-label={labels.next}><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </review-carousel>
   <footer class="schedule-booking">
     <a href={t.url} target="_blank" rel="noopener noreferrer">{t.action} <span aria-hidden="true">→︎</span></a>
   </footer>
@@ -45,6 +81,47 @@ const reviews = Object.entries(entries).map(([key, entry]) => ({ ...entry.defaul
     const target = document.querySelector<HTMLElement>('.testimonials')?.dataset.scheduleUrl;
     if (location.hash === '#horarios' && target) location.replace(target);
   };
+  class ReviewCarousel extends HTMLElement {
+    private cleanup?: () => void;
+    connectedCallback() {
+      if (this.cleanup) return;
+      const track = this.querySelector<HTMLElement>('.testimonials-track');
+      const navigation = this.querySelector<HTMLElement>('.review-navigation');
+      const prev = this.querySelector<HTMLButtonElement>('.review-prev');
+      const next = this.querySelector<HTMLButtonElement>('.review-next');
+      if (!track || !navigation || !prev || !next) return;
+      const refresh = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        navigation.hidden = max <= 2;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max - 2;
+      };
+      const move = (direction: number) => {
+        const step = track.children.length > 1
+          ? (track.children[1] as HTMLElement).offsetLeft - (track.children[0] as HTMLElement).offsetLeft
+          : track.clientWidth;
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        track.scrollBy({ left: direction * step, behavior });
+      };
+      const previous = () => move(-1);
+      const following = () => move(1);
+      prev.addEventListener('click', previous);
+      next.addEventListener('click', following);
+      track.addEventListener('scroll', refresh, { passive: true });
+      const observer = new ResizeObserver(refresh);
+      observer.observe(track);
+      refresh();
+      this.cleanup = () => {
+        observer.disconnect();
+        prev.removeEventListener('click', previous);
+        next.removeEventListener('click', following);
+        track.removeEventListener('scroll', refresh);
+        this.cleanup = undefined;
+      };
+    }
+    disconnectedCallback() { this.cleanup?.(); }
+  }
+  if (!customElements.get('review-carousel')) customElements.define('review-carousel', ReviewCarousel);
   followScheduleLink();
   window.addEventListener('hashchange', followScheduleLink);
   document.addEventListener('astro:page-load', followScheduleLink);
@@ -56,23 +133,45 @@ const reviews = Object.entries(entries).map(([key, entry]) => ({ ...entry.defaul
   .testimonials h2 { font-size: clamp(2.8rem, 10.5vw, 6.5rem); }
   .testimonials h2 .schedule-title-line-last { margin-left: 0; }
   .testimonials .schedule-booking a { font-size: clamp(2rem, 3.5vw, 3.5rem); }
-  .testimonials-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .testimonial { margin: 0; min-height: 0; display: flex; flex-direction: column; gap: 1.25rem; text-transform: none; }
-  .testimonial-quote-mark { height: 2.75rem; color: var(--color-orange); font: 10rem/1 var(--font-display); }
-  blockquote { grid-column: auto; grid-row: auto; align-self: auto; margin: 0; padding: 0; font: italic 500 clamp(1.125rem, 1.7vw, 1.5rem)/1.5 var(--font-body); }
+  .review-carousel { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: clamp(1.5rem, 3vw, 3rem) var(--gutter); gap: clamp(1.25rem, 2vw, 2rem); }
+  .review-summary { display: flex; flex-direction: column; gap: .35rem; align-items: center; justify-content: center; text-align: center; color: inherit; text-decoration: none; min-width: 0; }
+  .review-summary-rating { font: clamp(3rem, 4.5vw, 4.75rem)/1 var(--font-utility); }
+  .review-summary-rating > span { font-size: .45em; margin-left: .12em; }
+  .review-stars { font: 1.25rem/1.25 system-ui, sans-serif; letter-spacing: .06em; color: var(--color-orange); }
+  .review-summary .review-stars { font-size: 1.7rem; }
+  .review-summary-count { font: 500 1rem/1.4 var(--font-body); }
+  .review-source { font: 700 1.15rem/1.4 var(--font-body); text-decoration: underline; text-underline-offset: .2em; }
+  .review-slider { min-width: 0; }
+  .testimonials-track { --review-gap: .75rem; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; align-items: stretch; gap: var(--review-gap); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; padding-block: .2rem .6rem; }
+  .testimonial { margin: 0; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: .8rem; padding: 1.1rem; border: var(--border); background: var(--color-light); text-transform: none; }
+  .testimonial:nth-child(even) { background: var(--color-warm); }
+  .review-author-row { display: flex; gap: .65rem; align-items: center; }
+  .review-initials { background: var(--color-dark); color: var(--color-light); width: 2.5rem; height: 2.5rem; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center; font: 500 .9rem var(--font-body); }
+  .review-author-info { min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+  .testimonial-author { color: inherit; font: 700 1rem/1.2 var(--font-body); overflow-wrap: anywhere; text-decoration: none; }
+  .review-source-label, .review-note { font: .76rem/1.3 var(--font-body); opacity: .8; }
+  .review-note { margin-top: auto; }
+  blockquote { margin: 0; padding: 0; font: 500 .95rem/1.5 var(--font-body); }
   blockquote p { margin: 0; }
-  figcaption { align-self: stretch; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--color-dark); }
-  .testimonial-author { display: inline; font: clamp(1.75rem, 2.5vw, 2.5rem)/1.2 var(--font-utility); text-transform: uppercase; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color 160ms ease; }
+  .review-navigation { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .45rem; }
+  .review-navigation[hidden] { display: none; }
+  .review-navigation button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: var(--border); background: var(--color-dark); color: var(--color-light); font: 1.3rem/1 system-ui, sans-serif; cursor: pointer; }
+  .review-navigation button:disabled { opacity: .35; cursor: default; }
   @media (hover: hover) and (pointer: fine) {
-    .testimonial-author:hover { color: var(--color-orange); }
+    .testimonial-author:hover, .review-summary:hover .review-source { color: var(--color-orange); }
+    .review-navigation button:not(:disabled):hover { background: var(--color-orange); color: var(--color-dark); }
+  }
+  @media (max-width: 39.999rem) {
+    .testimonials .schedule-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .35rem; font-size: clamp(.65rem, 2.5vw, 1rem); }
   }
   @media (min-width: 40rem) {
-    .testimonials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .testimonial { border-right: var(--border); }
+    .testimonials-track { grid-auto-columns: calc((100% - var(--review-gap)) / 2); }
   }
   @media (min-width: 62rem) {
     .testimonials h2 { font-size: 5.7vw; }
-    .testimonial { align-items: stretch; justify-content: initial; }
+    .review-carousel { grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); }
   }
-  @media (prefers-reduced-motion: reduce) { .testimonial-author { transition: none; } }
+  @media (min-width: 76rem) {
+    .testimonials-track { grid-auto-columns: calc((100% - var(--review-gap) * 2) / 3); }
+  }
 </style>
