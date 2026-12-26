@@ -16,7 +16,7 @@ cover:
   image: ../../../../public/images/travmy-v-yoge-bezopasnost-prepodavatelya.webp
   alt: "Обложка статьи о травмах в йоге: надпись «Травмы и безопасность» поверх чёрно-белого изображения человека, выполняющего асану."
 socialImage: ../../../../public/images/travmy-v-yoge-bezopasnost-prepodavatelya.webp
-draft: true
+draft: false
 translationSlug: lesiones-yoga-seguridad-profesor
 faq:
   - question: "Можно ли получить травму на занятиях йогой?"
