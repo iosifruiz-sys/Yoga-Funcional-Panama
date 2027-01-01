@@ -4,7 +4,7 @@ seoTitle: "Критика религиозного сознания — Введ
 description: "Философское эссе Иосифа Руиса о религиозном сознании, самостоятельном мышлении, духовном поиске и манипуляции посредством веры."
 ogTitle: "Критика религиозного сознания — Введение"
 ogDescription: "Где заканчивается духовный поиск и начинается зависимость от авторитета? Введение в философское эссе Иосифа Руиса."
-publishDate: 2026-12-07
+publishDate: 2027-01-01
 author: Iosif Ruiz
 category: Философия
 tags:
@@ -13,7 +13,7 @@ cover:
   image: ../../../../public/images/kritika-religioznogo-soznaniya-01-vvedenie.webp
   alt: "Красный театральный занавес и пустая сцена. Обложка философского эссе «Критика религиозного сознания. Манипуляция невежеством». Введение."
 socialImage: ../../../../public/images/kritika-religioznogo-soznaniya-01-vvedenie.webp
-draft: true
+draft: false
 translationSlug: critica-de-la-conciencia-religiosa-introduccion
 ---
 
